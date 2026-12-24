@@ -3,9 +3,5 @@ export function countOpen(tasks) {
 }
 
 export function countDueToday(tasks, today) {
-  let count = 0;
-  for (const t of tasks) {
-    if (!t.done && t.due === today) count++;
-  }
-  return count;
+  return tasks.filter((t) => !t.done && t.due === today).length;
 }
